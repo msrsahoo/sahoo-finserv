@@ -719,7 +719,7 @@ body:has(.sdlg[open]){overflow:hidden}
 .ab-two--single .ab-steps li{grid-template-columns:1fr;gap:.7rem;align-content:start}
 @media (min-width:1000px){
  .about{grid-template-columns:.85fr 1.15fr;column-gap:3rem}
- .about>.cred{grid-column:1/-1;order:3}
+ .about>.cred,.about>.kw{grid-column:1/-1;order:3}
  .about>.ab-two--single{margin-top:0;align-self:stretch}
  .about>.ab-two--single .ab-steps{grid-template-columns:1fr 1fr}
 }
@@ -835,6 +835,41 @@ button,input,select,textarea{font-family:inherit}
 /* address card */
 .mailcard--addr .mailcard__txt{display:grid;gap:.75rem}
 @media (min-width:760px){.mailcard--addr{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.mailcard--addr .mailcard__act{margin:0;flex:none}}
+
+/* know who you work with */
+.kw{--kwt:#0E7490;margin-top:0;border-radius:20px;overflow:hidden;background:var(--glass-solid);border:1px solid var(--line);box-shadow:var(--shadow)}
+:root[data-theme="dark"] .kw{--kwt:#67E8F9}
+.kw svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kw p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.55}
+.kw__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;padding:clamp(1.3rem,2.6vw,2rem)}
+.kw__top h3{font-size:clamp(1.45rem,2.6vw,1.9rem);margin-bottom:.6rem}
+.kw__u{white-space:nowrap;padding-bottom:.18em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6C35 1.500 80 1.500 118 4.500' fill='none' stroke='%2306B6D4' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% .24em no-repeat}
+.kw__reg{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.1rem;border-radius:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+.kw__reg svg{width:34px;height:34px;color:var(--accent);flex:none}
+.kw__reg span,.kw__lab{display:block;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kw__reg span{color:var(--accent);font-weight:500}
+.kw__reg b{display:block;margin-top:.15rem;font-size:1.02rem;letter-spacing:.02em;white-space:nowrap}
+.kw__grid{display:grid;border-block:1px solid var(--line)}
+.kw__c{padding:clamp(1.3rem,2.4vw,1.8rem) clamp(1.3rem,2.6vw,2rem)}
+.kw__c+.kw__c{border-top:1px solid var(--line)}
+.kw__ico{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;margin-bottom:1.1rem;color:var(--kwt);background:rgba(34,211,238,.13);border:1px solid rgba(8,145,178,.38)}
+.kw__ico svg{width:25px;height:25px}
+.kw__c h4{font-size:1.18rem;margin:.4rem 0 .35rem}
+.kw .kw__sub{color:var(--kwt);font-weight:500;margin-bottom:.55rem}
+.kw__c a{color:var(--kwt);font-weight:500;text-underline-offset:3px}
+.kw__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1.3rem,2.6vw,2rem);background:rgba(100,130,170,.09)}
+.kw__reach{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;font-size:1.05rem}
+.kw__av{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;color:var(--muted)}
+.kw__av::before{content:"";width:8px;height:8px;border-radius:50%;background:#22A95B}
+.kw__links{display:flex;flex-wrap:wrap;gap:.6rem}
+.kw__links a{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.5rem 1rem;border-radius:999px;font-weight:500;font-size:.93rem;text-decoration:none;color:var(--fg);background:var(--glass-solid);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);transition:transform .2s,border-color .2s}
+.kw__links a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.kw__links svg{width:18px;height:18px;color:var(--accent)}
+.kw__links .kw__wa{color:#fff;background:linear-gradient(135deg,#0B8A4A,#0F766E);border-color:transparent}
+.kw__links .kw__wa svg{color:#fff}
+@media (min-width:860px){.kw__grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kw__c+.kw__c{border-top:0;border-left:1px solid var(--line)}}
+@media (max-width:360px){.kw__reg{padding-inline:.8rem;gap:.6rem}.kw__reg span{font-size:.68rem}.kw__reg b{font-size:.95rem}}
+@media (max-width:560px){.kw__reg,.kw__links,.kw__links a{width:100%}}
 </style>
 </head>
 <body>
@@ -1104,27 +1139,45 @@ button,input,select,textarea{font-family:inherit}
         <p>We review your figures, track due dates and remind you early. We explain our work in plain language, without jargon.</p>
         
       </div>
-      <div class="cred rise" id="trust" role="region" aria-labelledby="trust-h">
-        <div class="cred__top">
+      <div class="kw rise" id="trust" role="region" aria-labelledby="trust-h">
+        <div class="kw__top">
           <div>
-            <h3 id="trust-h">Know who you <span>work with</span></h3>
+            <h3 id="trust-h">Know who you <span class="kw__u">work with</span></h3>
             <p>Clear information about Sahoo Finserv and how we handle your work.</p>
           </div>
-          <div class="cred__reg">
-            <span class="lab">Udyam-registered business</span>
-            <b>UDYAM-OD-17-0062324</b>
+          <div class="kw__reg">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3-.1.9 2.9 2.5 1.7-1 2.9 1 2.9-2.5 1.7-.9 2.9-3-.1L12 20.900l-2.400-1.800-3 .1-.9-2.900-2.500-1.700 1-2.900-1-2.900 2.500-1.700.9-2.900 3 .1z"/><path d="M8.500 11.800l2.500 2.500 4.500-4.800"/></svg>
+            <div><span>Udyam-registered business</span><b>UDYAM-OD-17-0062324</b></div>
           </div>
         </div>
-        <div class="cred__grid">
-          <div class="cred__i"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><div><span class="lab">Led by</span><h4>Soumya Ranjan Sahoo</h4><p>A founder-led service for individuals and businesses.</p></div></div>
-          <div class="cred__i"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 12h6M9 16h4"/></svg></span><div><span class="lab">Before work starts</span><h4>Scope and fees agreed</h4><p>We agree the work and the fees with you before we begin.</p></div></div>
-          <div class="cred__i"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><span class="lab">Your documents</span><h4>Used only for your work</h4><p>We use your documents only to carry out your work. <a href="privacy.html">Read our privacy policy</a></p></div></div>
+        <div class="kw__grid">
+          <div class="kw__c">
+            <span class="kw__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4 3-6.5 8-6.5s8 2.5 8 6.5"/><path d="M10 14.7l2 2.3 2-2.3M12 17v4"/></svg></span>
+            <span class="kw__lab">Founder &amp; led by</span>
+            <h4>Soumya Ranjan Sahoo</h4>
+            <p class="kw__sub">Founder &amp; Financial Consultant</p>
+            <p>A dedicated, founder-led service delivering smart financial, tax, and compliance solutions directly to individuals and businesses.</p>
+          </div>
+          <div class="kw__c">
+            <span class="kw__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 21H5V3h9l4 4v4"/><path d="M8.5 8.5h5M8.5 12h5M8.5 15.5h2.5"/><circle cx="17" cy="17" r="4"/><path d="M15.3 17l1.2 1.2 2.2-2.3"/></svg></span>
+            <span class="kw__lab">Before work starts</span>
+            <h4>Scope and fees agreed</h4>
+            <p class="kw__sub">100% transparent, no hidden charges</p>
+            <p>We agree on the exact scope of work and fixed fees with you upfront before any work begins. No surprises, ever.</p>
+          </div>
+          <div class="kw__c">
+            <span class="kw__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><circle cx="12" cy="10.5" r="1.8"/><path d="M12 12.3V16"/></svg></span>
+            <span class="kw__lab">Your documents</span>
+            <h4>Used only for your work</h4>
+            <p class="kw__sub">Secure &amp; confidential handling</p>
+            <p>Your financial records and documents are kept confidential and used strictly for your work. <a href="privacy.html">Read our privacy policy</a>.</p>
+          </div>
         </div>
-        <div class="cred__foot">
-          <b>Reach us directly</b>
-          <div class="cred__links">
+        <div class="kw__foot">
+          <div class="kw__reach"><b>Reach us directly</b><span class="kw__av">Available Mon–Sat</span></div>
+          <div class="kw__links">
             <a href="tel:+918511655011"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>+91 85116 55011</a>
-            <a href="https://wa.me/918511655011" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>WhatsApp</a>
+            <a class="kw__wa" href="https://wa.me/918511655011" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Chat on WhatsApp</a>
             <a href="mailto:contact@sahoofinserv.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>contact@sahoofinserv.com</a>
           </div>
         </div>
