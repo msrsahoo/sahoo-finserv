@@ -759,6 +759,14 @@ body:has(.sdlg[open]){overflow:hidden}
  .dact .btn{white-space:normal;text-align:center;line-height:1.3}
 }
 
+
+/* contact without form */
+.contact{grid-template-columns:1fr!important}
+.contact__cards{display:grid;gap:1.2rem;margin-top:1.8rem}
+.contact__cards .mailcard{margin-top:0}
+@media (min-width:760px){.contact__cards{grid-template-columns:1fr 1fr}}
+.contact__note{margin-top:1.2rem;color:var(--muted);font-size:.9rem;line-height:1.5}
+.contact__note a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1122,15 +1130,16 @@ body:has(.sdlg[open]){overflow:hidden}
   <!-- CONTACT -->
   <section class="sec wrap" id="contact" data-nav="contact" aria-labelledby="con-h">
     <div class="contact">
-      <div class="contact__l rise">
+      <div class="contact__l contact__l--solo rise">
         <span class="eyebrow">Contact</span>
         <h2 class="h2" id="con-h">Tell us what you <span class="hl">need</span></h2>
         <p class="lead">Email, call or WhatsApp us. Describe your requirement and include any relevant dates.</p>
+        <div class="contact__cards">
         <div class="mailcard">
           <span class="lab">Email</span>
           <code id="emailText">contact@sahoofinserv.com</code>
           <div class="mailcard__act">
-            <a class="btn btn--primary" href="mailto:contact@sahoofinserv.com">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--primary" id="cEmail" href="mailto:contact@sahoofinserv.com">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <button class="btn btn--ghost" type="button" id="copyEmail">Copy address</button>
           </div>
         </div>
@@ -1138,41 +1147,12 @@ body:has(.sdlg[open]){overflow:hidden}
           <span class="lab">Phone / WhatsApp</span>
           <code>+91 85116 55011</code>
           <div class="mailcard__act">
-            <a class="btn btn--primary" href="https://wa.me/918511655011" target="_blank" rel="noopener">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--primary" id="cWa" href="https://wa.me/918511655011" target="_blank" rel="noopener">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn--ghost" href="tel:+918511655011">Call us</a>
           </div>
         </div>
-      </div>
-      <div class="formcard rise">
-        <form class="form" id="form" aria-describedby="formnote formsafety">
-          <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
-          <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="fld"><label for="f-phone">Phone <em>(optional)</em></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="fld"><label for="f-service">Service required</label>
-            <select id="f-service" name="service" required>
-              <option value="" disabled selected>Select a service</option>
-              <option>Bookkeeping &amp; Financial Records</option>
-              <option>Financial Analysis &amp; Reporting</option>
-              <option>Tax Filing</option>
-              <option>Returns Filing</option>
-              <option>Compliance Services</option>
-              <option>GST &amp; Business Registrations</option>
-              <option>IT Services</option>
-              <option>Digital Marketing</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="fld fld--full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
-          <div class="form__privacy">
-            <p id="formsafety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Please do not enter your PAN, Aadhaar number or passwords in this form.</span></p>
-          </div>
-          <p class="form__note" id="formnote">WhatsApp opens with your details filled in. Review the message and press send in WhatsApp. Nothing is sent until you do. <a href="privacy.html">Privacy policy</a></p>
-          <div class="form__act">
-            <button class="btn btn--primary" type="submit">Continue on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <button class="btn btn--ghost" type="button" id="formEmail">Use email instead</button>
-          </div>
-          <div class="out" id="formout" hidden aria-live="polite"></div>
-        </form>
+        </div>
+        <p class="contact__note">Please do not send your PAN, Aadhaar or passwords in your first message. We will tell you how to share documents. <a href="privacy.html">Privacy policy</a></p>
       </div>
     </div>
   </section>
@@ -1250,7 +1230,7 @@ body:has(.sdlg[open]){overflow:hidden}
     e.preventDefault();setMenu(false);
     var beh=reduce?'auto':'smooth';
     if(id==='home')window.scrollTo({top:0,behavior:beh});else t.scrollIntoView({behavior:beh,block:'start'});
-    if(id==='contact'&&a.dataset.service){var sel=$('#f-service');for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===a.dataset.service){sel.selectedIndex=i}}}
+    if(id==='contact'){var sv=a.dataset.service,q=sv&&sv!=='Other'?'Hello Sahoo Finserv, I would like to ask about '+sv+'.':'';$('#cWa').href='https://wa.me/918511655011'+(q?'?text='+encodeURIComponent(q):'');$('#cEmail').href='mailto:contact@sahoofinserv.com'+(q?'?subject='+encodeURIComponent('Enquiry: '+sv)+'&body='+encodeURIComponent(q):'')}
   });
 
   /* active nav link */
@@ -1389,7 +1369,7 @@ body:has(.sdlg[open]){overflow:hidden}
   }
 
   })();
-  /* contact: copy + form */
+  /* contact: copy */
   function copyText(text,btn,target){
     var label=btn.textContent;
     function ok(){btn.textContent='Copied';setTimeout(function(){btn.textContent=label},1800)}
@@ -1401,73 +1381,6 @@ body:has(.sdlg[open]){overflow:hidden}
   }
   $('#copyEmail').addEventListener('click',function(){copyText('contact@sahoofinserv.com',this,$('#emailText'))});
 
-  var form=$('#form'),out=$('#formout');
-  var fName=$('#f-name'),fEmail=$('#f-email'),fPhone=$('#f-phone'),fService=$('#f-service'),fMsg=$('#f-msg');
-  function checkForm(){
-    [fName,fEmail,fPhone,fService,fMsg].forEach(function(el){el.setCustomValidity('')});
-    [[fName,'Please enter your name.'],[fMsg,'Please enter your message.']].forEach(function(x){
-      if(x[0].value&&!x[0].value.trim())x[0].setCustomValidity(x[1]);
-    });
-    var ph=fPhone.value.trim();
-    if(ph){
-      var digits=ph.replace(/\D/g,'');
-      if(!/^[+\d\s().-]+$/.test(ph)||digits.length<7||digits.length>15)fPhone.setCustomValidity('Please enter a valid phone number, or leave this field empty.');
-    }
-    return form.reportValidity();
-  }
-  function prepare(){
-    var name=fName.value.trim(),email=fEmail.value.trim(),ph=fPhone.value.trim(),service=fService.value,message=fMsg.value.trim();
-    var lines=['Hello Sahoo Finserv,','','Name: '+name,'Email: '+email];
-    if(ph)lines.push('Phone: '+ph);
-    lines.push('Service required: '+service,'','Message:',message);
-    var msg=lines.join('\n');
-    return {
-      msg:msg,
-      wa:'https://wa.me/918511655011?text='+encodeURIComponent(msg),
-      mail:'mailto:contact@sahoofinserv.com?subject='+encodeURIComponent('Enquiry: '+service)+'&body='+encodeURIComponent(msg)
-    };
-  }
-  function link(href,label,cls,external){
-    var a=document.createElement('a');a.className='btn '+cls;a.href=href;a.textContent=label;
-    if(external){a.target='_blank';a.rel='noopener noreferrer'}
-    return a;
-  }
-  function showPrepared(d,channel){
-    out.textContent='';
-    var p=document.createElement('p');
-    p.textContent=channel==='email'
-      ?'Your message is ready for your email app. It has not been sent. Press send in your email app to send it to contact@sahoofinserv.com.'
-      :'Your message is ready for WhatsApp. It has not been sent. Press send in WhatsApp, or use one of the options below if it did not open.';
-    var pre=document.createElement('pre');pre.textContent=d.msg;
-    var row=document.createElement('div');row.className='row';
-    row.appendChild(link(d.wa,'Open WhatsApp','btn--ghost btn--sm',true));
-    row.appendChild(link(d.mail,'Open in email app','btn--ghost btn--sm',false));
-    var cb=document.createElement('button');cb.type='button';cb.className='btn btn--ghost btn--sm';cb.textContent='Copy message';
-    cb.addEventListener('click',function(){copyText(d.msg,cb,pre)});
-    row.appendChild(cb);
-    out.appendChild(p);out.appendChild(pre);out.appendChild(row);
-    out.hidden=false;
-    out.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
-  }
-  form.addEventListener('input',function(e){
-    if(e.target.setCustomValidity)e.target.setCustomValidity('');
-    if(!out.hidden){out.hidden=true;out.textContent=''}
-  });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!checkForm())return;
-    var d=prepare();
-    var w=null;
-    try{w=window.open(d.wa,'_blank')}catch(err){}
-    if(w){try{w.opener=null}catch(err){}}
-    showPrepared(d,'whatsapp');
-  });
-  $('#formEmail').addEventListener('click',function(){
-    if(!checkForm())return;
-    var d=prepare();
-    showPrepared(d,'email');
-    window.location.href=d.mail;
-  });
 })();
 </script>
 <dialog class="sdlg" id="sdlg" aria-labelledby="sdlg-h">
