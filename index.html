@@ -36,7 +36,7 @@
 <link rel="icon" type="image/png" href="favicon2.png"><link rel="apple-touch-icon" href="logo-s2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400..800&display=swap">
 <script>(function(){var d=document.documentElement;d.classList.add('js');var v='light';try{if(localStorage.getItem('sf-theme')==='dark')v='dark'}catch(e){}d.setAttribute('data-theme',v)})();</script>
 <style>
 [hidden]{display:none!important}
@@ -55,9 +55,9 @@
   --ink-bg:linear-gradient(160deg,rgba(16,30,70,.55),rgba(8,16,40,.5));
   --on-ink:#EAF0FB; --on-ink-muted:#A5B4CF; --ink-line:rgba(255,255,255,.09);
   --mint:#38BDF8; --amber:#F2B857; --focus:#60A5FA;
-  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --f-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-display:"Roboto","Segoe UI",system-ui,sans-serif;
+  --f-body:"Roboto","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Roboto","Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
@@ -94,7 +94,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:0}
 body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
-h1,h2,h3,h4{font-family:var(--f-display);font-weight:650;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;letter-spacing:-.012em;line-height:1.12;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 svg{display:block}
@@ -817,6 +817,11 @@ body:has(.sdlg[open]){overflow:hidden}
 @media (min-width:960px){.hero--hub .hero__grid{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}.hero--hub .hero__btns{gap:.6rem}.hero--hub .hero__btns .btn{padding:.85rem 1rem;font-size:.9rem;gap:.45rem}}
 @media (max-width:480px){.hero--hub .hero__btns .btn{padding-inline:.4rem;font-size:.84rem;gap:.4rem;white-space:normal;line-height:1.25}.hero--hub .hero__copy>p.hub__meta{font-size:.76rem}.hub__meta span+span::before{margin:0 .45rem}.hub__l{font-size:.5rem;letter-spacing:0;padding:.5em .7em}}
 @media (max-width:360px){.hub__l{font-size:.43rem}}
+
+/* one font sitewide */
+body{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+.hero h1{letter-spacing:-.012em;line-height:1.12}
 </style>
 </head>
 <body>
