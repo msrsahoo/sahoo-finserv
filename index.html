@@ -29,6 +29,14 @@
     "@type": "Person",
     "name": "Soumya Ranjan Sahoo"
   },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kalabuda",
+    "addressLocality": "Kendrapara",
+    "addressRegion": "Odisha",
+    "postalCode": "754153",
+    "addressCountry": "IN"
+  },
   "logo": "https://sahoofinserv.com/logo-s2.webp"
 }
 </script>
@@ -823,6 +831,10 @@ body:has(.sdlg[open]){overflow:hidden}
 body{font-variant-numeric:tabular-nums}
 button,input,select,textarea{font-family:inherit}
 .hero h1{letter-spacing:-.012em;line-height:1.12}
+
+/* address card */
+.mailcard--addr .mailcard__txt{display:grid;gap:.75rem}
+@media (min-width:760px){.mailcard--addr{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}.mailcard--addr .mailcard__act{margin:0;flex:none}}
 </style>
 </head>
 <body>
@@ -1211,7 +1223,7 @@ button,input,select,textarea{font-family:inherit}
           <code id="emailText">contact@sahoofinserv.com</code>
           <div class="mailcard__act">
             <a class="btn btn--primary" id="cEmail" href="mailto:contact@sahoofinserv.com">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <button class="btn btn--ghost" type="button" id="copyEmail">Copy address</button>
+            <button class="btn btn--ghost" type="button" id="copyEmail">Copy email</button>
           </div>
         </div>
         <div class="mailcard">
@@ -1220,6 +1232,13 @@ button,input,select,textarea{font-family:inherit}
           <div class="mailcard__act">
             <a class="btn btn--primary" id="cWa" href="https://wa.me/918511655011" target="_blank" rel="noopener">Chat on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn--ghost" href="tel:+918511655011">Call us</a>
+          </div>
+        </div>
+        <div class="mailcard mailcard--addr">
+          <div class="mailcard__txt"><span class="lab">Address</span>
+          <code>Kalabuda, Kendrapara, <span style="white-space:nowrap">Odisha - 754153</span></code></div>
+          <div class="mailcard__act">
+            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Kalabuda%2C%20Kendrapara%2C%20Odisha%20754153" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
         </div>
         </div>
@@ -1243,6 +1262,7 @@ button,input,select,textarea{font-family:inherit}
       <a href="tel:+918511655011">+91 85116 55011</a>
       <a href="https://wa.me/918511655011" target="_blank" rel="noopener">WhatsApp</a>
       <a href="privacy.html">Privacy policy</a>
+      <p>Kalabuda, Kendrapara, Odisha - 754153</p>
       <p>Udyam Registration No. <span style="white-space:nowrap">UDYAM-OD-17-0062324</span></p>
       <p>Copyright © <span id="yr">2026</span> Sahoo Finserv. All rights reserved.</p>
     </div>
