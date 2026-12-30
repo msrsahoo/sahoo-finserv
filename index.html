@@ -767,6 +767,22 @@ body:has(.sdlg[open]){overflow:hidden}
 @media (min-width:760px){.contact__cards{grid-template-columns:1fr 1fr}}
 .contact__note{margin-top:1.2rem;color:var(--muted);font-size:.9rem;line-height:1.5}
 .contact__note a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+
+/* service card illustrations */
+#services .svc-grid .card > .ico{display:none}
+#services .svc-art{position:relative;display:flex;align-items:center;justify-content:center;height:164px;flex:none;margin:-.5rem -.5rem -.2rem;border-radius:17px;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
+#services .svc-art img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 7px 7px rgba(15,23,42,.13));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){
+ #services .card:hover .svc-art img{transform:translateY(-4px) scale(1.035)}
+}
+@media (max-width:560px){
+ #services .svc-grid .card{gap:.65rem;padding:1.25rem}
+ #services .svc-grid .card > .svc-art{height:112px;margin:-.35rem -.35rem 0;border-radius:15px}
+ #services .svc-grid .card > h3{margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+ #services .svc-art img,#services .card:hover .svc-art img{transition:none;transform:none;animation:none}
+}
 </style>
 </head>
 <body>
@@ -834,6 +850,7 @@ body:has(.sdlg[open]){overflow:hidden}
     <div class="svc-grid">
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-bookkeeping.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Bookkeeping &amp; Financial Records</h3>
         <p>We record your transactions and keep your records in order, so your books are easy to review.</p>
         <div class="card__more" hidden><p>We record and organise your day-to-day transactions to help keep your books ready for tax, GST or your bank.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Recording sales, purchases, expenses and receipts</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bank and cash reconciliation</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ledgers, cash book and day book maintained</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tracking what customers owe you and what you owe suppliers</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly summary of your books</li></ul></div>
@@ -841,6 +858,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 15l3-4 3 2 4-6"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-analysis.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Financial Analysis &amp; Reporting</h3>
         <p>Clear reports and a plain-language review of your figures, so decisions rest on facts instead of guesswork.</p>
         <div class="card__more" hidden><p>We turn your figures into clear reports you can read and act on.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Profit &amp; loss account and balance sheet</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cash-flow review</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month-on-month and year-on-year comparisons</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Plain-language summary of what the numbers show</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Practical suggestions for your next steps</li></ul></div>
@@ -848,6 +866,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 3.5-4"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-tax.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Tax Filing</h3>
         <p>Income tax preparation and filing for individuals, professionals and businesses, with documents organised from the start.</p>
         <div class="card__more" hidden><p>We prepare and file income tax returns, with your documents organised from the start.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ITR filing for salaried individuals, professionals and businesses</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Checking Form 16 (Form 130 from Tax Year 2026-27), Form 26AS (Form 168 from Tax Year 2026-27) and AIS, along with other documents</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Deductions and exemptions reviewed</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Advance tax calculation</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Help with replies to income tax notices</li></ul></div>
@@ -855,6 +874,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9.5 15l2 2 3-3.5"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-returns.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Returns Filing</h3>
         <p>We prepare and file periodic returns. We track due dates and remind you early.</p>
         <div class="card__more" hidden><p>We prepare and file your GST and TDS returns and keep you informed of due dates.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>GSTR-1, GSTR-3B and annual GST returns</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Quarterly TDS returns and TDS certificates</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Input tax credit (ITC) reconciliation</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Due-date calendar and reminders</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Records kept for every filing</li></ul></div>
@@ -862,6 +882,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-compliance.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Compliance Services</h3>
         <p>Statutory compliance, company and LLP setup, ROC filings and payroll with PF/ESI, with help managing your records and filings.</p>
         <div class="card__more" hidden><p>From setting up your company or LLP to monthly payroll and yearly ROC filings, we help you track and manage your statutory requirements.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A compliance calendar for your business</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Statutory filings, registers and records kept up to date</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Company and LLP incorporation, plus partnership and LLP agreements</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Annual ROC / MCA filings and changes to directors or partners</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly payroll, payslips, TDS on salaries and Form 16 (Form 130 from Tax Year 2026-27)</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PF and ESI registration, monthly returns and challans</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Support with department queries and regular compliance check-ups</li></ul></div>
@@ -869,6 +890,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><circle cx="12.5" cy="14" r="2.6"/><path d="M11 16.2l-.8 3 2.3-1.1 2.3 1.1-.8-3"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-registration.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>GST &amp; Business Registrations</h3>
         <p>Help with GST, Udyam (MSME), PAN, TAN and trade licence registrations, from paperwork to follow-up.</p>
         <div class="card__more" hidden><p>We handle your business registrations from start to finish: paperwork, application and follow-up.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>New GST registration and changes to existing registration</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Udyam (MSME) registration</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PAN and TAN applications</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Shop &amp; establishment and trade licence</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-up until your certificates are issued</li></ul></div>
@@ -876,6 +898,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 9l-2 1.5L9 12M15 9l2 1.5-2 1.5"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-it.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>IT Services</h3>
         <p>Practical technology support for your business, from websites and software setup to keeping systems running smoothly.</p>
         <div class="card__more" hidden><p>Practical technology support so your business runs smoothly.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Business website design and updates</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Accounting and billing software setup</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Domain, business email and hosting setup</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>System maintenance and troubleshooting</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ongoing technical support</li></ul></div>
@@ -883,6 +906,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-marketing.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Digital Marketing</h3>
         <p>Grow your reach online with social media, search visibility and campaigns aimed at potential customers.</p>
         <div class="card__more" hidden><p>Get found online and reach the customers who are looking for you.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Social media page setup and management</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Google Business Profile setup</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Search engine optimisation (SEO)</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ad campaigns on social media and Google</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Monthly performance reports</li></ul></div>
@@ -890,6 +914,7 @@ body:has(.sdlg[open]){overflow:hidden}
       </article>
       <article class="card card--open rise" tabindex="0" aria-haspopup="dialog">
         <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+        <div class="svc-art" aria-hidden="true"><img src="svc-other.webp" width="680" height="340" loading="lazy" decoding="async" alt=""></div>
         <h3>Other Services</h3>
         <p>Have a different accounting, financial, IT or marketing requirement? Tell us what you need and we will confirm how we can help.</p>
         <div class="card__more" hidden><p>Have a requirement that isn't listed? Tell us what you need.</p><ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Other accounting or financial work</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One-time consultations</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Document preparation and review</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>IT or marketing requests beyond our listed services</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Scope and details confirmed before we start</li></ul></div>
