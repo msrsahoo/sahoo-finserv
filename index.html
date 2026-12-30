@@ -235,7 +235,8 @@ svg{display:block}
 }
 
 /* trust strip */
-.strip{margin-top:1rem;border-radius:24px;padding:.6rem;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.strip{margin-top:1rem;border-radius:24px;padding:.6rem;display:grid;gap:.4rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .strip__i{display:flex;align-items:center;gap:.85rem;padding:.85rem .9rem;border-radius:18px;transition:background .25s}
 .strip__i:hover{background:rgba(148,163,184,.08)}
 .strip__i b{display:block;font:650 1rem/1.25 var(--f-display);letter-spacing:-.01em}
@@ -879,10 +880,9 @@ button,input,select,textarea{font-family:inherit}
 
     <!-- TRUST STRIP -->
     <div class="strip rise" role="list">
-      <div class="strip__i" role="listitem"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><div><b>One-Stop Solution</b><span>Finance, tax, IT and marketing</span></div></div>
+      <div class="strip__i" role="listitem"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9.5 9h6M9.5 12h6M9.5 9c4 0 4 5 0 5l4 4"/></svg></span><div><b>Fees Agreed Upfront</b><span>Know the scope and cost before we start</span></div></div>
       <div class="strip__i" role="listitem"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><div><b>Founder-Led Service</b><span>Direct, personal service</span></div></div>
       <div class="strip__i" role="listitem"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Deadline Tracking</b><span>Early reminders of due dates</span></div></div>
-      <div class="strip__i" role="listitem"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 15l3-4 3 2 5-6"/><path d="M15 7h4v4"/></svg></span><div><b>Online Growth</b><span>Reach more customers</span></div></div>
     </div>
   </section>
 
