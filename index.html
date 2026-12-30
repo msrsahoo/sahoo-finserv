@@ -783,6 +783,15 @@ body:has(.sdlg[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){
  #services .svc-art img,#services .card:hover .svc-art img{transition:none;transform:none;animation:none}
 }
+
+/* hero buttons */
+.hero__btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.2rem}
+.hero .hero__b1{background:linear-gradient(135deg,#22D3EE,#38BDF8);color:#06182F;box-shadow:0 12px 28px -12px rgba(34,211,238,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.hero .hero__b1:hover svg{transform:none}
+.hero .hero__b2{background:transparent;color:#EAF0FB;border:1px solid rgba(186,230,253,.5);box-shadow:none}
+.hero .hero__b2:hover{background:rgba(56,189,248,.12);border-color:#7DD3FC}
+.hero .hero__b2:hover svg{transform:translateY(2px)}
+@media (max-width:480px){.hero h1{font-size:clamp(1.55rem,8vw,2.35rem)}.hero__btns{width:100%}.hero__btns .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -818,9 +827,13 @@ body:has(.sdlg[open]){overflow:hidden}
       <div class="hero__grid">
         <div class="hero__copy">
           <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Finance, Tax &amp; Digital Solutions</span>
-          <h1 id="hero-h">Simplify business. Amplify <span class="rot"><span class="hl rot__w" id="rot-w">growth.</span></span></h1>
+          <h1 id="hero-h">Simplify business. Amplify <span class="rot"><span class="hl rot__w" id="rot-w">success.</span></span></h1>
           <p>From bookkeeping, GST, and income tax filings to company compliance, payroll, and digital setup—Sahoo Finserv handles your business essentials under one roof. Clear advice, upfront fees, and proactive due-date reminders.</p>
           <p class="trust"><span class="trust__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>Serving individuals &amp; businesses across India</p>
+          <div class="hero__btns">
+            <a class="btn hero__b1" href="https://wa.me/918511655011?text=Hello%20Sahoo%20Finserv%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg>Book Free Consultation</a>
+            <a class="btn hero__b2" href="#services">Explore Services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
         </div>
 <div class="hero__art hero__art--3d">
   <div class="art3d">
@@ -1441,10 +1454,6 @@ body:has(.sdlg[open]){overflow:hidden}
   d.addEventListener('close',function(){if(last)last.focus({preventScroll:true})});
 })();</script>
 <script>
-(function(){var w=document.getElementById('rot-w');if(!w||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var words=['growth.','profits.','reach.','success.'],i=0;
-setInterval(function(){w.classList.add('out');setTimeout(function(){i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('out');w.classList.add('pre');void w.offsetWidth;w.classList.remove('pre');},450);},2600);
-})();
 </script>
 </body>
 </html>
