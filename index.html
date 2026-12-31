@@ -501,6 +501,8 @@ body:has(.sdlg[open]){overflow:hidden}
 .ftr__r{display:grid;gap:.3rem;text-align:right}
 .ftr__r a{font-family:var(--f-mono);font-size:.92rem;color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
 .ftr__r a:hover{text-decoration:underline}
+.ftr__map{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.92rem;font-weight:500;color:var(--accent);text-decoration:none}
+.ftr__map:hover{text-decoration:underline}
 @media (max-width:600px){.ftr__r{text-align:left}}
 
 /* who we help */
@@ -1299,9 +1301,6 @@ button,input,select,textarea{font-family:inherit}
         <div class="mailcard mailcard--addr">
           <div class="mailcard__txt"><span class="lab">Address</span>
           <code>Kalabuda, Kendrapara, <span style="white-space:nowrap">Odisha - 754153</span></code></div>
-          <div class="mailcard__act">
-            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Kalabuda%2C%20Kendrapara%2C%20Odisha%20754153" target="_blank" rel="noopener">Open in Google Maps</a>
-          </div>
         </div>
         </div>
         <p class="contact__note">Please do not send your PAN, Aadhaar or passwords in your first message. We will tell you how to share documents. <a href="privacy.html">Privacy policy</a></p>
@@ -1318,6 +1317,7 @@ button,input,select,textarea{font-family:inherit}
         <span>Sahoo Finserv</span>
       </a>
       <p style="margin-top:.7rem">Smart solutions. Sustainable growth.</p>
+      <a class="ftr__map" href="https://www.google.com/maps/search/?api=1&amp;query=Kalabuda%2C%20Kendrapara%2C%20Odisha%20754153" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Open in Google Maps</a>
     </div>
     <div class="ftr__r">
       <a href="mailto:contact@sahoofinserv.com">contact@sahoofinserv.com</a>
